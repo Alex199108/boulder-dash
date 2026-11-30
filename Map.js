@@ -6,23 +6,21 @@ class Mapp {
       ["W", "E", "G", "G", "G", "G", "G", "G", "S", "G", "G", "G", "G", "G", "G", "G", "S", "G", "G", "W"],
       ["W", "G", "G", "D", "G", "G", "G", "G", "G", "G", "G", "G", "D", "G", "G", "G", "G", "G", "G", "W"],
       ["W", "G", "G", "G", "G", "S", "G", "G", "G", "G", "G", "G", "G", "G", "G", "S", "G", "G", "G", "W"],
-      ["W", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "W"],
-      ["W", "G", "W", "W", "W", "W", "W", "G", "G", "G", "G", "G", "G", "G", "W", "W", "W", "W", "G", "W"],
       ["W", "G", "G", "G", "G", "G", "G", "G", "G", "D", "G", "G", "G", "G", "G", "G", "G", "G", "G", "W"],
+      ["W", "G", "W", "W", "W", "W", "W", "G", "G", "G", "G", "G", "G", "G", "W", "W", "W", "W", "G", "W"],
+      ["W", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "W"],
       ["W", "G", "G", "S", "G", "G", "G", "G", "E", "E", "E", "G", "G", "G", "G", "G", "S", "G", "G", "W"],
       ["W", "G", "G", "G", "G", "G", "G", "G", "E", "D", "E", "G", "G", "G", "G", "G", "G", "G", "G", "W"],
       ["W", "G", "D", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "D", "G", "W"],
       ["W", "G", "G", "G", "G", "W", "W", "W", "W", "G", "G", "W", "W", "W", "W", "G", "G", "G", "G", "W"],
       ["W", "G", "G", "G", "S", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "S", "G", "G", "W"],
       ["W", "G", "G", "G", "G", "G", "G", "D", "G", "G", "G", "G", "D", "G", "G", "G", "G", "G", "G", "W"],
-      ["W", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "D", "W"],
+      ["W", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "P", "W"],
       ["W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W"],
     ];
 
     this.totalDiamonds = this.countDiamonds();
     this.levelDone = false;
-
-
 
     this.spriteMap = {
       wall: { x: 3, y: 6 },
@@ -35,8 +33,8 @@ class Mapp {
     this.cols = 20;
     //this.fillGround();
     //this.addBorder();
-    this.player = new Player(1, 1);
-    this.elements[this.player.y][this.player.x] = "P";
+
+    //this.elements[this.player.y][this.player.x] = "P";
     this.tileSize = 32;
     this.spriteSize = 32;
     this.canvas = document.createElement("canvas");
@@ -69,16 +67,50 @@ class Mapp {
     }
   }
 
-  countDiamonds(){
+  countDiamonds() {
     let count = 0;
-    this.elements.forEach((row)=>{
-      row.forEach((letter)=>{
-        if(letter === "D"){
-        count +=1;
+    this.elements.forEach((row) => {
+      row.forEach((letter) => {
+        if (letter === "D") {
+          count += 1;
         }
-      })
-    })
+      });
+    });
     return count;
+  }
+
+  updateFalling() {
+    for (let y = this.elements.length - 2; y >= 0; y--) {
+      for (let x = 0; x < this.elements[y].length; x++) {
+        if (this.elements[y][x] === "S" && this.elements[y + 1][x] === "E") {
+          this.elements[y][x] = "E";
+          this.elements[y + 1][x] = "S";
+        }
+        if (this.elements[y][x] === "D" && this.elements[y + 1][x] === "E") {
+          this.elements[y][x] = "E";
+          this.elements[y + 1][x] = "D";
+        }
+        if (
+          this.elements[y][x] === "S" &&
+          this.elements[y + 1][x] === "S" &&
+          this.elements[y][x + 1] === "E" &&
+          this.elements[y + 1][x + 1] === "E"
+        ) {
+          this.elements[y][x] = "E";
+          this.elements[y][x + 1] = "S";
+          x++;
+        }
+        if (
+          this.elements[y][x] === "S" &&
+          this.elements[y + 1][x] === "S" &&
+          this.elements[y][x - 1] === "E" &&
+          this.elements[y + 1][x - 1] === "E"
+        ) {
+          this.elements[y][x] = "E";
+          this.elements[y][x - 1] = "S";
+        }
+      }
+    }
   }
 
   draw() {
@@ -97,6 +129,7 @@ class Mapp {
         } else if (tile === "E") {
           this.ctx.fillStyle = "Red";
         } else if (tile === "P") {
+          this.player = new Player(x, y);
           //this.ctx.fillStyle = "Black";
           this.drawSprite(this.spriteMap.player, x, y);
         } else if (tile === "D") {
@@ -124,24 +157,4 @@ class Mapp {
     );
   }
 }
-
-const mapp = new Mapp();
-const input = new InputHandler();
-//mapp.fillGround();
-console.log(mapp.elements);
-mapp.draw();
-mapp.image.onload = () => {
-  mapp.draw();
-};
-// Game Loop: alle 150 ms ein Tick
-setInterval(() => {
-  const direction = input.getDirection();
-  if (direction) {
-    mapp.player.move(direction, mapp);
-  }
-  if(mapp.player.diamonds >= mapp.totalDiamonds && !mapp.levelDone){
-    console.log("Level geschafft");
-    mapp.levelDone = true;
-  }
-  mapp.draw();
-}, 150);
+// HTML Pack

@@ -13,8 +13,6 @@ class InputHandler {
       this.direction = "up";
     } else if (event.key === "ArrowDown") {
       this.direction = "down";
-    } else {
-      return;
     }
   }
 

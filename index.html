@@ -9,5 +9,28 @@
     <script src="Player.js"></script>
     <script src= "InputHandler.js"></script>
     <script src="Map.js"></script>
+    <script>
+        const mapp = new Mapp();
+        const input = new InputHandler();
+//mapp.fillGround();
+        console.log(mapp.elements);
+        mapp.draw();
+        mapp.image.onload = () => {
+            mapp.draw();
+        };
+        // Game Loop: alle 150 ms ein Tick
+        setInterval(() => {
+            const direction = input.getDirection();
+            if (direction) {
+                mapp.player.move(direction, mapp);
+            }
+            mapp.updateFalling();
+            if (mapp.player.diamonds >= mapp.totalDiamonds && !mapp.levelDone) {
+                console.log("Level geschafft");
+                mapp.levelDone = true;
+            }
+            mapp.draw();
+        }, 150);    
+    </script>
 </body>
 </html>
