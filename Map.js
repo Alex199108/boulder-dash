@@ -1,81 +1,186 @@
-
-
 class Mapp {
 
-    constructor(width, height) {
-        this.elements = [
-            ['S', 'S', 'E', 'E', 'E', 'E', 'E', 'E'],
-            ['S', 'E', 'E', 'E', 'E', 'E', 'E', 'E'],
-            ['S', 'E', 'P', 'E', 'E', 'E', 'E', 'E'],
-            ['E', 'E', 'E', 'E', 'E', 'E', 'E', 'E'],
-            ['E', 'E', 'E', 'S', 'S', 'E', 'E', 'E'],
-            ['E', 'E', 'E', 'E', 'E', 'E', 'E', 'E'],
-            ['W', 'W', 'W', 'W', 'W', 'W', 'W', 'E'],
-            ['E', 'E', 'E', 'E', 'E', 'E', 'E', 'E'],
-            ['E', 'E', 'E', 'E', 'D', 'E', 'E', 'E'],
-            ['E', 'E', 'E', 'E', 'E', 'E', 'E', 'E'],
-            ['E', 'E', 'E', 'E', 'E', 'E', 'E', 'E'],
-            ['E', 'E', 'E', 'E', 'E', 'E', 'E', 'E'],
-            ['E', 'E', 'E', 'E', 'E', 'E', 'E', 'E'],
-            ['E', 'E', 'E', 'E', 'E', 'E', 'E', 'E'],
-        ];
+  player = null;
 
-        this.spriteMap = {
-            wall: { x: 3, y:6},
-            player: {x: 0, y: 0},
-            diamond: {x: 2, y: 7},
-            stone: {x: 0, y: 7}
-        }
 
-        this.tileSize = 32;
-        this.canvas = document.createElement("canvas");
-        this.canvas.width = width;
-        this.canvas.height = height;
-        document.body.appendChild(this.canvas);
-        this.ctx = this.canvas.getContext("2d");
-        this.image = document.createElement("img");
-        this.image.src = "img/sprites.png"
+  constructor() {
+    //prettier-ignore
+    this.elements = [
+      ["W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W"],
+      ["W", "E", "G", "G", "G", "G", "G", "G", "S", "G", "G", "G", "G", "G", "G", "G", "S", "G", "G", "W"],
+      ["W", "G", "G", "D", "G", "G", "G", "G", "G", "G", "G", "G", "D", "G", "G", "G", "G", "G", "G", "W"],
+      ["W", "G", "G", "G", "G", "S", "G", "G", "G", "G", "G", "G", "G", "G", "G", "S", "G", "G", "G", "W"],
+      ["W", "G", "G", "G", "G", "G", "G", "G", "G", "D", "G", "G", "G", "G", "G", "G", "G", "G", "G", "W"],
+      ["W", "G", "W", "W", "W", "W", "W", "G", "G", "G", "G", "G", "G", "G", "W", "W", "W", "W", "G", "W"],
+      ["W", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "W"],
+      ["W", "G", "G", "S", "G", "G", "G", "G", "E", "E", "E", "G", "G", "G", "G", "G", "S", "G", "G", "W"],
+      ["W", "G", "G", "G", "G", "G", "G", "G", "E", "D", "E", "G", "G", "G", "G", "G", "G", "G", "G", "W"],
+      ["W", "G", "D", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "D", "G", "W"],
+      ["W", "G", "G", "G", "G", "W", "W", "W", "W", "G", "G", "W", "W", "W", "W", "G", "G", "G", "G", "W"],
+      ["W", "G", "G", "G", "S", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "S", "G", "G", "W"],
+      ["W", "G", "G", "G", "G", "G", "G", "D", "G", "G", "G", "G", "D", "G", "G", "G", "G", "G", "G", "W"],
+      ["W", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "P", "W"],
+      ["W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W"],
+    ];
 
+    this.totalDiamonds = this.countDiamonds();
+    this.levelDone = false;
+
+    this.spriteMap = {
+      wall: { x: 3, y: 6 },
+      player: { x: 0, y: 0 },
+      diamond: { x: 2, y: 7 },
+      stone: { x: 0, y: 7 },
+      ground: { x: 1, y: 7 },
     };
 
-    draw() {
-        this.elements.forEach((row, y) => {
-            row.forEach((tile, x) => {
-                this.ctx.fillStyle = "Black"
-                this.ctx.fillRect(
-                    x * this.tileSize,
-                    y * this.tileSize,
-                    this.tileSize,
-                    this.tileSize
-                );
-                
-                if (tile === "W") {
-                    this.drawSprite(this.spriteMap.wall, x, y)
-                } else if (tile === "E") {
-                    this.ctx.fillStyle = "Red";
-                } else if (tile === "P") {
-                    //this.ctx.fillStyle = "Black";
-                    this.drawSprite(this.spriteMap.player,x,y)
-                }else if(tile === "D"){
-                    this.drawSprite(this.spriteMap.diamond, x,y);
-                }else if(tile === "S"){
-                    this.drawSprite(this.spriteMap.stone, x,y)
-                }
+    this.elementsMap = {
+      wall: "W",
+      empty: "E",
+      diamond: "D",
+      stone: "S",
+      player: "P",
+      ground: "G"
+    };
 
 
-            });
-        });
+    this.rows = 15;
+    this.cols = 20;
+    //this.fillGround();
+    //this.addBorder();
+
+    //this.elements[this.player.y][this.player.x] = "P";
+    this.tileSize = 32;
+    this.spriteSize = 32;
+    this.canvas = document.createElement("canvas");
+    this.canvas.width = this.cols * this.tileSize;
+    this.canvas.height = this.rows * this.tileSize;
+    document.body.appendChild(this.canvas);
+    this.ctx = this.canvas.getContext("2d");
+    this.image = document.createElement("img");
+    this.image.src = "img/sprites.png";
+  }
+
+  fillGround() {
+    this.elements = [];
+    for (let y = 0; y < this.rows; y++) {
+      let row = [];
+      for (let x = 0; x < this.cols; x++) {
+        row.push("G");
+      }
+      this.elements.push(row);
     }
+  }
 
-    drawSprite(sprite,  x, y) {
-        this.ctx.drawImage(this.image, sprite.x * this.tileSize, sprite.y * this.tileSize, 32, 32, x * this.tileSize, y * this.tileSize, this.tileSize, this.tileSize);
-
+  addBorder() {
+    for (let y = 0; y < this.rows; y++) {
+      for (let x = 0; x < this.cols; x++) {
+        if (y === 0 || y === this.rows - 1 || x === 0 || x === this.cols - 1) {
+          this.elements[y][x] = this.elementsMap.wall;
+        }
+      }
     }
-};
+  }
 
-const mapp = new Mapp(600, 600);
-console.log(mapp.elements);
-mapp.draw();
-mapp.image.onload = () => {
-    mapp.draw();
+  countDiamonds() {
+    let count = 0;
+    this.elements.forEach((row) => {
+      row.forEach((letter) => {
+        if (letter === "D") {
+          count += 1;
+        }
+      });
+    });
+    return count;
+  }
+
+  updateFalling() {
+    const tile = this.elementsMap;
+    for (let y = this.elements.length - 2; y >= 0; y--) {
+      for (let x = 0; x < this.elements[y].length; x++) {
+        const blockDown =  this.elements[y + 1][x];
+        const currentBlock = this.elements[y][x];
+        const blockLeft = this.elements[y][x-1];
+        const blockRight = this.elements[y][x+1];
+
+        if (currentBlock === tile.stone && blockDown === tile.empty) {
+          this.elements[y][x] = tile.empty;
+          this.elements[y + 1][x] = tile.stone;
+        }
+
+        if (currentBlock === tile.diamond && blockDown === tile.empty) {
+          this.elements[y][x] = tile.empty;
+          this.elements[y + 1][x] = tile.diamond;
+        }
+        if (
+          currentBlock === tile.stone &&
+          blockDown === tile.stone &&
+          blockRight === tile.empty &&
+          this.elements[y + 1][x + 1] === tile.empty
+        ) {
+          this.elements[y][x] = tile.empty;
+          this.elements[y][x+1] = tile.stone;
+          x++;
+        }
+
+
+        if (
+          currentBlock === tile.stone &&
+          blockDown === tile.stone &&
+          blockLeft === tile.empty &&
+          this.elements[y + 1][x - 1] === tile.empty
+        ) {
+          this.elements[y][x] = tile.empty;
+          this.elements[y][x-1] = tile.stone;
+        }
+      }
+    }
+  }
+
+  draw() {
+    this.elements.forEach((row, y) => {
+      row.forEach((tile, x) => {
+        this.ctx.fillStyle = "Black";
+        this.ctx.fillRect(
+          x * this.tileSize,
+          y * this.tileSize,
+          this.tileSize,
+          this.tileSize,
+        );
+
+        if (tile === "W") {
+          this.drawSprite(this.spriteMap.wall, x, y);
+        } else if (tile === "E") {
+          this.ctx.fillStyle = "Red";
+        } else if (tile === "P") {
+          if(this.player === null){
+          this.player = new Player(x, y);
+          }
+          //this.ctx.fillStyle = "Black";
+          this.drawSprite(this.spriteMap.player, x, y);
+        } else if (tile === "D") {
+          this.drawSprite(this.spriteMap.diamond, x, y);
+        } else if (tile === "G") {
+          this.drawSprite(this.spriteMap.ground, x, y);
+        } else if (tile === "S") {
+          this.drawSprite(this.spriteMap.stone, x, y);
+        }
+      });
+    });
+  }
+
+  drawSprite(sprite, x, y) {
+    this.ctx.drawImage(
+      this.image,
+      sprite.x * this.spriteSize,
+      sprite.y * this.spriteSize,
+      this.spriteSize,
+      this.spriteSize,
+      x * this.tileSize,
+      y * this.tileSize,
+      this.tileSize,
+      this.tileSize,
+    );
+  }
 }
+// HTML Pack
