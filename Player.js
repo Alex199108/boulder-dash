@@ -7,6 +7,7 @@ class Player {
   }
 
   move(direction, world) {
+    const tile = world.elementsMap;
     let newX = this.x;
     let newY = this.y;
 
@@ -22,15 +23,15 @@ class Player {
 
     const nextTile = world.elements[newY][newX];
 
-    if (nextTile === "W" || nextTile === "S") {
+    if (nextTile === tile.wall || nextTile === tile.stone) {
       return;
     }
-    if(nextTile === "D"){
+    if(nextTile === tile.diamond){
       this.diamonds++;
       console.log(this.diamonds);
     }
-    world.elements[newY][newX] = "P";
-    world.elements[this.y][this.x] = "E";
+    world.elements[newY][newX] = tile.player;
+    world.elements[this.y][this.x] = tile.empty;
     this.x = newX;
     this.y = newY;
   }
