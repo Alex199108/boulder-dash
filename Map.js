@@ -107,13 +107,10 @@ class Mapp {
         if (currentBlock === tile.stone && blockDown === tile.empty) {
           this.elements[y][x] = tile.empty;
           this.elements[y + 1][x] = tile.stone;
-        }
-
-        if (currentBlock === tile.diamond && blockDown === tile.empty) {
+        }else if (currentBlock === tile.diamond && blockDown === tile.empty) {
           this.elements[y][x] = tile.empty;
           this.elements[y + 1][x] = tile.diamond;
-        }
-        if (
+        }else if (
           currentBlock === tile.stone &&
           blockDown === tile.stone &&
           blockRight === tile.empty &&
@@ -122,10 +119,7 @@ class Mapp {
           this.elements[y][x] = tile.empty;
           this.elements[y][x+1] = tile.stone;
           x++;
-        }
-
-
-        if (
+        }else if (
           currentBlock === tile.stone &&
           blockDown === tile.stone &&
           blockLeft === tile.empty &&
