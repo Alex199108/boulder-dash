@@ -23,6 +23,15 @@ class Mapp {
       ["W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W"],
     ];
 
+     this.elementsMap = {
+      wall: "W",
+      empty: "E",
+      diamond: "D",
+      stone: "S",
+      player: "P",
+      ground: "G"
+    };
+
     this.totalDiamonds = this.countDiamonds();
     this.levelDone = false;
 
@@ -34,15 +43,7 @@ class Mapp {
       ground: { x: 1, y: 7 },
     };
 
-    this.elementsMap = {
-      wall: "W",
-      empty: "E",
-      diamond: "D",
-      stone: "S",
-      player: "P",
-      ground: "G"
-    };
-
+   
 
     this.rows = 15;
     this.cols = 20;
@@ -66,7 +67,7 @@ class Mapp {
     for (let y = 0; y < this.rows; y++) {
       let row = [];
       for (let x = 0; x < this.cols; x++) {
-        row.push("G");
+        row.push(this.elementsMap.ground);
       }
       this.elements.push(row);
     }
@@ -86,7 +87,7 @@ class Mapp {
     let count = 0;
     this.elements.forEach((row) => {
       row.forEach((letter) => {
-        if (letter === "D") {
+        if (letter === this.elementsMap.diamond) {
           count += 1;
         }
       });
@@ -106,13 +107,10 @@ class Mapp {
         if (currentBlock === tile.stone && blockDown === tile.empty) {
           this.elements[y][x] = tile.empty;
           this.elements[y + 1][x] = tile.stone;
-        }
-
-        if (currentBlock === tile.diamond && blockDown === tile.empty) {
+        }else if (currentBlock === tile.diamond && blockDown === tile.empty) {
           this.elements[y][x] = tile.empty;
           this.elements[y + 1][x] = tile.diamond;
-        }
-        if (
+        }else if (
           currentBlock === tile.stone &&
           blockDown === tile.stone &&
           blockRight === tile.empty &&
@@ -121,10 +119,7 @@ class Mapp {
           this.elements[y][x] = tile.empty;
           this.elements[y][x+1] = tile.stone;
           x++;
-        }
-
-
-        if (
+        }else if (
           currentBlock === tile.stone &&
           blockDown === tile.stone &&
           blockLeft === tile.empty &&
@@ -138,8 +133,9 @@ class Mapp {
   }
 
   draw() {
+    const tile = this.elementsMap;
     this.elements.forEach((row, y) => {
-      row.forEach((tile, x) => {
+      row.forEach((letter, x) => {
         this.ctx.fillStyle = "Black";
         this.ctx.fillRect(
           x * this.tileSize,
@@ -148,21 +144,21 @@ class Mapp {
           this.tileSize,
         );
 
-        if (tile === "W") {
+        if (letter === tile.wall) {
           this.drawSprite(this.spriteMap.wall, x, y);
-        } else if (tile === "E") {
+        } else if (letter === tile.empty) {
           this.ctx.fillStyle = "Red";
-        } else if (tile === "P") {
+        } else if (letter === tile.player) {
           if(this.player === null){
           this.player = new Player(x, y);
           }
           //this.ctx.fillStyle = "Black";
           this.drawSprite(this.spriteMap.player, x, y);
-        } else if (tile === "D") {
+        } else if (letter === tile.diamond) {
           this.drawSprite(this.spriteMap.diamond, x, y);
-        } else if (tile === "G") {
+        } else if (letter === tile.ground) {
           this.drawSprite(this.spriteMap.ground, x, y);
-        } else if (tile === "S") {
+        } else if (letter === tile.stone) {
           this.drawSprite(this.spriteMap.stone, x, y);
         }
       });
@@ -183,4 +179,3 @@ class Mapp {
     );
   }
 }
-// HTML Pack
