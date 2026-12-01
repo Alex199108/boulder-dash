@@ -23,10 +23,26 @@ class Player {
 
     const nextTile = world.elements[newY][newX];
 
-    if (nextTile === tile.wall || nextTile === tile.stone) {
+    if (nextTile === tile.wall) {
       return;
     }
-    if(nextTile === tile.diamond){
+
+
+    if (nextTile === tile.stone) {
+      const dx = newX - this.x;
+      const behindX = newX + dx;
+      console.log("dx:", dx, world.elements[newY][behindX]);
+      if (world.elements[newY][behindX] === tile.empty) {
+        world.elements[newY][behindX] = tile.stone;
+      }
+
+      else {
+        return;
+      }
+    }
+
+
+    if (nextTile === tile.diamond) {
       this.diamonds++;
       console.log(this.diamonds);
     }

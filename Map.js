@@ -7,7 +7,7 @@ class Mapp {
     //prettier-ignore
     this.elements = [
       ["W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W"],
-      ["W", "E", "G", "G", "G", "G", "G", "G", "S", "G", "G", "G", "G", "G", "G", "G", "S", "G", "G", "W"],
+      ["W", "P", "S", "E", "G", "G", "G", "G", "S", "G", "G", "G", "G", "G", "G", "G", "S", "G", "G", "W"],
       ["W", "G", "G", "D", "G", "G", "G", "G", "G", "G", "G", "G", "D", "G", "G", "G", "G", "G", "G", "W"],
       ["W", "G", "G", "G", "G", "S", "G", "G", "G", "G", "G", "G", "G", "G", "G", "S", "G", "G", "G", "W"],
       ["W", "G", "G", "G", "G", "G", "G", "G", "G", "D", "G", "G", "G", "G", "G", "G", "G", "G", "G", "W"],
@@ -19,7 +19,7 @@ class Mapp {
       ["W", "G", "G", "G", "G", "W", "W", "W", "W", "G", "G", "W", "W", "W", "W", "G", "G", "G", "G", "W"],
       ["W", "G", "G", "G", "S", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "S", "G", "G", "W"],
       ["W", "G", "G", "G", "G", "G", "G", "D", "G", "G", "G", "G", "D", "G", "G", "G", "G", "G", "G", "W"],
-      ["W", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "P", "W"],
+      ["W", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "D", "W"],
       ["W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W"],
     ];
 
@@ -107,10 +107,14 @@ class Mapp {
         if (currentBlock === tile.stone && blockDown === tile.empty) {
           this.elements[y][x] = tile.empty;
           this.elements[y + 1][x] = tile.stone;
-        }else if (currentBlock === tile.diamond && blockDown === tile.empty) {
+        } 
+        
+        else if (currentBlock === tile.diamond && blockDown === tile.empty) {
           this.elements[y][x] = tile.empty;
           this.elements[y + 1][x] = tile.diamond;
-        }else if (
+        }
+        
+        else if (
           currentBlock === tile.stone &&
           blockDown === tile.stone &&
           blockRight === tile.empty &&
@@ -119,7 +123,9 @@ class Mapp {
           this.elements[y][x] = tile.empty;
           this.elements[y][x+1] = tile.stone;
           x++;
-        }else if (
+        }
+        
+        else if (
           currentBlock === tile.stone &&
           blockDown === tile.stone &&
           blockLeft === tile.empty &&
