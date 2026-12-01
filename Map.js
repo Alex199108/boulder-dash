@@ -1,4 +1,8 @@
 class Mapp {
+
+  player = null;
+
+
   constructor() {
     //prettier-ignore
     this.elements = [
@@ -29,6 +33,17 @@ class Mapp {
       stone: { x: 0, y: 7 },
       ground: { x: 1, y: 7 },
     };
+
+    this.elementsMap = {
+      wall: "W",
+      empty: "E",
+      diamond: "D",
+      stone: "S",
+      player: "P",
+      ground: "G"
+    };
+
+
     this.rows = 15;
     this.cols = 20;
     //this.fillGround();
@@ -61,7 +76,7 @@ class Mapp {
     for (let y = 0; y < this.rows; y++) {
       for (let x = 0; x < this.cols; x++) {
         if (y === 0 || y === this.rows - 1 || x === 0 || x === this.cols - 1) {
-          this.elements[y][x] = "W";
+          this.elements[y][x] = this.elementsMap.wall;
         }
       }
     }
@@ -80,34 +95,43 @@ class Mapp {
   }
 
   updateFalling() {
+    const tile = this.elementsMap;
     for (let y = this.elements.length - 2; y >= 0; y--) {
       for (let x = 0; x < this.elements[y].length; x++) {
-        if (this.elements[y][x] === "S" && this.elements[y + 1][x] === "E") {
-          this.elements[y][x] = "E";
-          this.elements[y + 1][x] = "S";
+        const blockDown =  this.elements[y + 1][x];
+        const currentBlock = this.elements[y][x];
+        const blockLeft = this.elements[y][x-1];
+        const blockRight = this.elements[y][x+1];
+
+        if (currentBlock === tile.stone && blockDown === tile.empty) {
+          this.elements[y][x] = tile.empty;
+          this.elements[y + 1][x] = tile.stone;
         }
-        if (this.elements[y][x] === "D" && this.elements[y + 1][x] === "E") {
-          this.elements[y][x] = "E";
-          this.elements[y + 1][x] = "D";
+
+        if (currentBlock === tile.diamond && blockDown === tile.empty) {
+          this.elements[y][x] = tile.empty;
+          this.elements[y + 1][x] = tile.diamond;
         }
         if (
-          this.elements[y][x] === "S" &&
-          this.elements[y + 1][x] === "S" &&
-          this.elements[y][x + 1] === "E" &&
-          this.elements[y + 1][x + 1] === "E"
+          currentBlock === tile.stone &&
+          blockDown === tile.stone &&
+          blockRight === tile.empty &&
+          this.elements[y + 1][x + 1] === tile.empty
         ) {
-          this.elements[y][x] = "E";
-          this.elements[y][x + 1] = "S";
+          this.elements[y][x] = tile.empty;
+          this.elements[y][x+1] = tile.stone;
           x++;
         }
+
+
         if (
-          this.elements[y][x] === "S" &&
-          this.elements[y + 1][x] === "S" &&
-          this.elements[y][x - 1] === "E" &&
-          this.elements[y + 1][x - 1] === "E"
+          currentBlock === tile.stone &&
+          blockDown === tile.stone &&
+          blockLeft === tile.empty &&
+          this.elements[y + 1][x - 1] === tile.empty
         ) {
-          this.elements[y][x] = "E";
-          this.elements[y][x - 1] = "S";
+          this.elements[y][x] = tile.empty;
+          this.elements[y][x-1] = tile.stone;
         }
       }
     }
@@ -129,7 +153,9 @@ class Mapp {
         } else if (tile === "E") {
           this.ctx.fillStyle = "Red";
         } else if (tile === "P") {
+          if(this.player === null){
           this.player = new Player(x, y);
+          }
           //this.ctx.fillStyle = "Black";
           this.drawSprite(this.spriteMap.player, x, y);
         } else if (tile === "D") {
