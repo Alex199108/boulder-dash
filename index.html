@@ -19,7 +19,7 @@
             mapp.draw();
         };
         // Game Loop: alle 150 ms ein Tick
-        setInterval(() => {
+        const timer = setInterval(() => {
             const direction = input.getDirection();
             if (direction) {
                 mapp.player.move(direction, mapp);
@@ -28,6 +28,13 @@
             if (mapp.player.diamonds >= mapp.totalDiamonds && !mapp.levelDone) {
                 console.log("Level geschafft");
                 mapp.levelDone = true;
+            }
+            if(!mapp.player.isAlive){
+                mapp.player.deathFrame++;
+                if(mapp.player.deathFrame >= 3){
+                    console.log("Game Over");
+                   clearInterval(timer);
+                }
             }
             mapp.draw();
         }, 150);    

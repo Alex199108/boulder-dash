@@ -115,6 +115,9 @@ class Mapp {
         else if (currentBlock === tile.diamond && blockDown === tile.empty) {
           this.elements[y][x] = tile.empty;
           this.elements[y + 1][x] = tile.diamond;
+          if(this.elements[y+2][x] === tile.player){
+            this.player.isAlive = false;
+          }
         }
         
         else if (
