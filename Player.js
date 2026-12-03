@@ -7,6 +7,9 @@ class Player {
   }
 
   move(direction, world) {
+    if(!this.isAlive){
+      return;
+    }
     const tile = world.elementsMap;
     let newX = this.x;
     let newY = this.y;
