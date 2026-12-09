@@ -14,7 +14,7 @@ class Mapp {
       ["W", "G", "W", "W", "W", "W", "W", "G", "G", "G", "G", "G", "G", "G", "W", "W", "W", "W", "G", "W"],
       ["W", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "W"],
       ["W", "G", "G", "S", "G", "G", "G", "G", "E", "E", "E", "G", "G", "G", "G", "G", "S", "G", "G", "W"],
-      ["W", "G", "G", "G", "G", "G", "G", "G", "E", "D", "E", "G", "G", "G", "G", "G", "G", "G", "G", "W"],
+      ["W", "G", "G", "G", "G", "G", "G", "G", "E", "D", "G", "G", "G", "G", "G", "G", "G", "G", "G", "W"],
       ["W", "G", "D", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "D", "G", "W"],
       ["W", "G", "G", "G", "G", "W", "W", "W", "W", "G", "G", "W", "W", "W", "W", "G", "G", "G", "G", "W"],
       ["W", "G", "G", "G", "S", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "G", "S", "G", "G", "W"],
@@ -95,51 +95,40 @@ class Mapp {
     return count;
   }
 
+  isRound(letter){
+    const tile = this.elementsMap;
+    return letter === tile.diamond || letter === tile.stone;
+  }
+
   updateFalling() {
     const tile = this.elementsMap;
     for (let y = this.elements.length - 2; y >= 0; y--) {
       for (let x = 0; x < this.elements[y].length; x++) {
-        const blockDown =  this.elements[y + 1][x];
-        const currentBlock = this.elements[y][x];
-        const blockLeft = this.elements[y][x-1];
-        const blockRight = this.elements[y][x+1];
+          const currentBlock = this.elements[y][x];
 
-        if (currentBlock === tile.stone && blockDown === tile.empty) {
-          this.elements[y][x] = tile.empty;
-          this.elements[y + 1][x] = tile.stone;
-          if(this.elements[y+2][x] === tile.player){
-            this.player.isAlive = false;
+
+
+          const myObject = new GameObject(currentBlock, this.elementsMap, this.elements, y, x);
+          const fallPosition = myObject.fall();
+          const rollPosition = myObject.roll();
+
+          if (fallPosition !== false || rollPosition !== false)
+            this.elements[y][x] = tile.empty;
+
+          if (fallPosition !== false){
+            this.elements[fallPosition.y][fallPosition.x] = currentBlock;
+            if(this.elements[fallPosition.y+1][fallPosition.x] === tile.player){
+              this.player.isAlive = false;
+            }
           }
-        } 
-        
-        else if (currentBlock === tile.diamond && blockDown === tile.empty) {
-          this.elements[y][x] = tile.empty;
-          this.elements[y + 1][x] = tile.diamond;
-          if(this.elements[y+2][x] === tile.player){
-            this.player.isAlive = false;
+
+          else if(rollPosition !== false){
+            this.elements[rollPosition.y][rollPosition.x] = currentBlock;
+            if(rollPosition.x > x){
+              x++;
+            }
           }
-        }
-        
-        else if (
-          currentBlock === tile.stone &&
-          blockDown === tile.stone &&
-          blockRight === tile.empty &&
-          this.elements[y + 1][x + 1] === tile.empty
-        ) {
-          this.elements[y][x] = tile.empty;
-          this.elements[y][x+1] = tile.stone;
-          x++;
-        }
-        
-        else if (
-          currentBlock === tile.stone &&
-          blockDown === tile.stone &&
-          blockLeft === tile.empty &&
-          this.elements[y + 1][x - 1] === tile.empty
-        ) {
-          this.elements[y][x] = tile.empty;
-          this.elements[y][x-1] = tile.stone;
-        }
+
       }
     }
   }
