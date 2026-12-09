@@ -41,6 +41,7 @@ class Mapp {
       diamond: { x: 2, y: 7 },
       stone: { x: 0, y: 7 },
       ground: { x: 1, y: 7 },
+      explosion:{x:1, y:0}
     };
 
    
@@ -153,8 +154,17 @@ class Mapp {
           if(this.player === null){
           this.player = new Player(x, y);
           }
+          if(!this.player.isAlive){
+            //console.log("Dead")
+            const explosionSprite ={
+              x: this.spriteMap.explosion.x + this.player.deathFrame - 1,
+              y: this.spriteMap.explosion.y
+            }
+             this.drawSprite(explosionSprite, x,y);
+          }else{
           //this.ctx.fillStyle = "Black";
           this.drawSprite(this.spriteMap.player, x, y);
+          }
         } else if (letter === tile.diamond) {
           this.drawSprite(this.spriteMap.diamond, x, y);
         } else if (letter === tile.ground) {
