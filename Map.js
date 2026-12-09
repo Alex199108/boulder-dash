@@ -23,6 +23,8 @@ class Mapp {
       ["W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W"],
     ];
 
+    this.initialElements = this.elements.map(row => [...row]);
+
      this.elementsMap = {
       wall: "W",
       empty: "E",
@@ -61,6 +63,13 @@ class Mapp {
     this.ctx = this.canvas.getContext("2d");
     this.image = document.createElement("img");
     this.image.src = "img/sprites.png";
+  }
+
+  reset(){
+    this.elements = this.initialElements.map(row => [...row]);
+    this.player = null;
+    this.levelDone = false;
+    this.draw();
   }
 
   fillGround() {
